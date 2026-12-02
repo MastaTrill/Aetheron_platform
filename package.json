@@ -70,15 +70,16 @@
     "qs": "^6.17.1",
     "minimatch@>=7 <11.0.1": "11.0.8",
     "jest-config": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
     },
     "jest-runtime": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
     },
     "@jest/reporters": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
     },
-    "protobufjs": "^7.6.5"
+    "protobufjs": "^7.6.5",
+    "ws": "^8.23.0"
   },
   "dependencies": {
     "@metamask/connect-multichain": "^0.11.0",
