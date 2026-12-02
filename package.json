@@ -78,7 +78,8 @@
     "@jest/reporters": {
       "glob": "^14.0.6"
     },
-    "protobufjs": "^7.6.5"
+    "protobufjs": "^7.6.5",
+    "ws": "^8.23.0"
   },
   "dependencies": {
     "@metamask/connect-multichain": "^0.11.0",
