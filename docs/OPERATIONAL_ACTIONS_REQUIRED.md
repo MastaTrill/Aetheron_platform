@@ -12,7 +12,7 @@ Repository safeguards are implemented. The following items are intentionally not
 
 ## Trading and liquidity
 
-Trading remains disabled until all launch gates pass.
+Canonical liquidity remains unauthorized (`liquidityAuthorized: false`) until all launch gates pass. The V1 token's on-chain `tradingEnabled` flag was already true as of the 2026-09-19 live read recorded in `presale-config.js`, but no canonical pool exists; do not treat that flag as a trading or liquidity authorization.
 
 Before enabling trading or adding liquidity:
 
@@ -29,7 +29,7 @@ No presale is authorized merely because deployment scripts exist.
 
 Before starting a presale:
 
-- complete the Base Sepolia rehearsal;
+- complete the Base Sepolia rehearsal, or record an explicit owner decision to substitute other evidence (issue #217 was closed that way on 2026-09-04; the rehearsal itself was not executed);
 - independently review the presale source and configuration;
 - record exact sale window, hard cap, purchase limits, treasury, refund, claim, and cancellation behavior;
 - verify ownership, funding, and token allocation;

@@ -2,7 +2,9 @@
 
 **Canonical network:** Base Mainnet (`8453`)  
 **Canonical AETH token:** `0xecf7E17faE148C01E1b5008A31Dfd2d1B6608E4e`  
-**Current state:** Token deployed; trading disabled; presale and staking launch BLOCKED pending rehearsal and evidence.
+**Current state (repo records, reviewed 2026-12-02; not re-verified on-chain by this change):** AETH V1 token deployed. Per `docs/LIVE_BASE_STATE_AUDIT_2026-09-03.md` and `presale-config.js`, the V1 token's on-chain `tradingEnabled` flag is already true (one-way; do not call `enableTrading()` again), but no canonical pool or liquidity is configured and `liquidityAuthorized` is `false`. Public presale purchases remain blocked (`purchaseAuthorized: false`; the sale window ended 2026-08-01). AETH V2 is not canonical and no cutover is authorized. Presale and staking launch remain BLOCKED pending evidence and a separate written mainnet authorization (Gate 5).
+
+> **Status note on Gate 2 (2026-12-02):** Issue #217 was closed on 2026-09-04 by path-evidence substitution (`docs/evidence/ISSUE_217_PATH_EVIDENCE_SUBSTITUTION_2026-09-04.md`). The Base Sepolia rehearsal below was **not executed** (`docs/evidence/REHEARSAL_NOT_EXECUTED_2026-09-04.md`). The substitution does not authorize a public launch; Gate 5 and the other gates are unchanged, and every checkbox below stays unchecked until reviewed evidence exists.
 
 ## Product boundary
 
