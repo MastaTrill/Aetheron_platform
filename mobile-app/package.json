@@ -64,7 +64,7 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "websocket-driver": "^0.7.5",
+    "websocket-driver": "^0.8.1",
     "decode-uri-component": "0.5.1",
     "metro": "0.84.6",
     "metro-config": "0.84.6",
@@ -74,9 +74,14 @@
     "shell-quote": "^1.12.0",
     "compression": "^1.8.2",
     "zod": "^4.6.6",
-    "fast-xml-parser": "5.12.0",
+    "fast-xml-parser": "5.12.1",
     "minimatch@>=7 <11.0.1": "11.0.8",
-    "glob@9": "14.0.5"
+    "cross-spawn": "^7.1.2",
+    "terser": "^5.51.4",
+    "ws@>=7 <8": "7.5.14",
+    "ws@>=8 <9": "^8.23.0",
+    "ws@>=6 <7": "6.2.7",
+    "glob@9": "14.0.6"
   },
   "engines": {
     "node": ">=20.19.4",
