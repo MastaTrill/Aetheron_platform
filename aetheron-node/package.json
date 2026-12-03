@@ -11,7 +11,7 @@
   "dependencies": {
     "axios": "^1.20.0",
     "express": "^5.2.1",
-    "ws": "^8.20.1"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "jest": "^30.0.0"
@@ -19,13 +19,16 @@
   "overrides": {
     "minimatch@>=7 <11.0.1": "11.0.8",
     "jest-config": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
     },
     "jest-runtime": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
     },
     "@jest/reporters": {
-      "glob": "14.0.5"
+      "glob": "^14.0.6"
+    },
+    "test-exclude": {
+      "glob": "^14.0.6"
     }
   },
   "engines": {
