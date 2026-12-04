@@ -13,8 +13,6 @@
     "test": "npm run test:public-launch-copy && npm run test:truthful-market-data && npm run test:homepage-css && npm run test:canonical-aeth && npm run test:launch-gate && npm run test:pages-domain && npm run test:dashboard-source-safety && npm run test:backend-base-safety && npm run test:canonical-deployments && npm run test:aeth-v2-migration && npm run test:nonproduction-quarantine && npm run test:backend-rate-limit-quarantine && npm run test:contract-runner-config && npm run test:operational-base-safety && npm run test:vercel-config && npm run test:smoke && npm run test:production-bundle && npm run test:wallet-base && npm run test:wallet-interaction && node dashboard-navigation.test.mjs",
     "test:truthful-market-data": "node qa-truthful-market-data.test.mjs",
     "test:homepage-css": "node homepage-css-bundle.test.mjs",
-
-
     "test:dashboard": "node --max-old-space-size=4096 ./node_modules/jest/bin/jest.js --config jest.config.cjs dashboard.test.js",
     "test:dashboard:jest": "node --max-old-space-size=4096 ./node_modules/jest/bin/jest.js --config jest.config.cjs dashboard.test.js",
     "test:diagnose": "jest --showConfig --runInBand --runTestsByPath dashboard.test.js",
@@ -40,8 +38,7 @@
     "test:canonical-aeth": "node canonical-aeth-production.test.mjs",
     "test:wallet-base": "node dashboard-metamask-base.test.mjs",
     "test:wallet-interaction": "node dashboard-metamask-interaction.test.mjs",
-        "test:public-launch-copy": "node --test public-launch-claims.test.mjs"
-
+    "test:public-launch-copy": "node --test public-launch-claims.test.mjs"
   },
   "keywords": [
     "blockchain",
@@ -79,7 +76,8 @@
       "glob": "^14.0.6"
     },
     "protobufjs": "^7.6.5",
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "cross-spawn": "^7.1.2"
   },
   "dependencies": {
     "@metamask/connect-multichain": "^0.11.0",
