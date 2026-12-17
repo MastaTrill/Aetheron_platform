@@ -95,7 +95,7 @@
     "esbuild": "^0.28.1",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.0.0",
-    "linkedom": "^0.18.12",
+    "linkedom": "^0.18.15",
     "prettier": "^3.8.1"
   }
 }
