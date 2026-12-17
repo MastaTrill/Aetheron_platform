@@ -5,7 +5,7 @@ module.exports = {
   testEnvironment: 'node',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.cjs'],
   // Force a narrow test scope to avoid crawling large non-test folders.
-  testMatch: ['<rootDir>/dashboard.test.js'],
+  testMatch: ['<rootDir>/dashboard.test.cjs'],
   maxWorkers: 1,
   cache: false,
   testPathIgnorePatterns: [
