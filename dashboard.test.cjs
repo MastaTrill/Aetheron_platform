@@ -1,7 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { parseHTML } = require('linkedom');
+let parseHTML;
+beforeAll(async () => {
+  ({ parseHTML } = await import('linkedom'));
+});
 
 function createStorage() {
   const store = new Map();
