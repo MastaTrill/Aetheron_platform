@@ -2,6 +2,8 @@
 
 This runbook is the mandatory testnet gate before any new Aetheron Platform mainnet launch action. It does not authorize Base mainnet transactions.
 
+The #206 plan, functional matrix, and evidence-capture rules are in `docs/BASE_SEPOLIA_REHEARSAL_PLAN_AND_EVIDENCE.md`. Keep `purchaseAuthorized` and `liquidityAuthorized` false. Do not update `docs/LAUNCH_HARDENING_CHECKLIST.md` until reviewed rehearsal evidence exists.
+
 ## Frozen rehearsal scope
 
 The protected workflow deploys fresh Base Sepolia-only contracts from the reviewed commit:
