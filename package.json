@@ -65,7 +65,7 @@
     "uuid": "^11.1.1",
     "body-parser": "^2.3.0",
     "qs": "^6.17.1",
-    "minimatch@>=7 <11.0.1": "11.0.8",
+    "minimatch@>=7 <11.0.1": "11.0.10",
     "jest-config": {
       "glob": "^14.0.6"
     },
@@ -77,7 +77,10 @@
     },
     "protobufjs": "^7.6.5",
     "ws": "^8.23.0",
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^7.1.2",
+    "test-exclude": {
+      "glob": "^14.0.6"
+    }
   },
   "dependencies": {
     "@metamask/connect-multichain": "^0.11.0",
@@ -94,7 +97,7 @@
     "@jest/globals": "^30.0.0",
     "esbuild": "^0.28.1",
     "identity-obj-proxy": "^3.0.0",
-    "jest": "^30.0.0",
+    "jest": "^30.5.2",
     "linkedom": "^0.18.15",
     "prettier": "^3.8.1"
   }
