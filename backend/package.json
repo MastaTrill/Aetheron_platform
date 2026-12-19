@@ -26,13 +26,13 @@
   },
   "devDependencies": {
     "eslint": "^9.0.0",
-    "jest": "^30.0.0",
+    "jest": "^30.5.2",
     "supertest": "^7.1.0"
   },
   "overrides": {
     "ws": "^8.23.0",
     "qs": "^6.16.1",
-    "minimatch@>=7 <11.0.1": "11.0.8",
+    "minimatch@>=7 <11.0.1": "11.0.10",
     "jest-config": {
       "glob": "^14.0.6"
     },
@@ -40,6 +40,9 @@
       "glob": "^14.0.6"
     },
     "@jest/reporters": {
+      "glob": "^14.0.6"
+    },
+    "test-exclude": {
       "glob": "^14.0.6"
     }
   }
