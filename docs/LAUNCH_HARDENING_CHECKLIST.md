@@ -22,7 +22,7 @@
 
 ## Base Sepolia rehearsal
 
-Automation and the evidence contract are defined in `docs/BASE_SEPOLIA_REHEARSAL_RUNBOOK.md`. Keep every item below unchecked until a reviewed workflow artifact proves it.
+The #206 plan and evidence requirements are in `docs/BASE_SEPOLIA_REHEARSAL_PLAN_AND_EVIDENCE.md`. Automation and the operator sequence are defined in `docs/BASE_SEPOLIA_REHEARSAL_RUNBOOK.md`. Keep every item below unchecked until a reviewed workflow artifact proves it.
 
 > **Status note (2026-12-02):** Issue #217 was closed on 2026-09-04 by path-evidence substitution (`docs/evidence/ISSUE_217_PATH_EVIDENCE_SUBSTITUTION_2026-09-04.md`), and the rehearsal was not executed (`docs/evidence/REHEARSAL_NOT_EXECUTED_2026-09-04.md`). That closure is not a launch authorization. No item below is checked; this checklist has not been re-reviewed since July 2026 and does not reflect later work.
 

@@ -4,19 +4,28 @@
 **Network:** Base Sepolia (chain ID 84532)  
 **Date executed:** YYYY-MM-DD  
 **Operator:**  
-**Linked issues:** #217, #219, Master Checklist
+**Reviewed commit SHA:**  
+**Workflow run URL:**  
+**Linked issues:** #206, #217, #219, Master Checklist  
+**Plan:** `docs/BASE_SEPOLIA_REHEARSAL_PLAN_AND_EVIDENCE.md`
+
+This template is not evidence. Leave `purchaseAuthorized` and `liquidityAuthorized` false. Do not paste secrets, private keys, mnemonics, or authenticated RPC URLs.
 
 ---
 
 ## 1. Deployment Summary
 
-| Contract | Address | Tx Hash | Block | Verified |
-|----------|---------|---------|-------|----------|
-| AETH Token | `0x...` | `0x...` | | [ ] |
-| Presale | `0x...` | `0x...` | | [ ] |
-| Staking | `0x...` | `0x...` | | [ ] |
-| Treasury / Multisig | `0x...` | `0x...` | | [ ] |
-| Timelock (if any) | `0x...` | `0x...` | | [ ] |
+Record the four rehearsal contracts from `smart-contract/deployments/base-sepolia-presale-rehearsal.json`. The rehearsal token is disposable `MockAETH`, not canonical Base Mainnet AETH.
+
+| Contract | Address | Tx Hash | Block | Runtime bytecode hash | ABI artifact | Verified |
+|----------|---------|---------|-------|-----------------------|--------------|----------|
+| MockAETH | `0x...` | `0x...` | | `0x...` | `smart-contract/artifacts/contracts/MockAETH.sol/MockAETH.json` | [ ] |
+| SuccessPresale (`AetheronPresaleV2`) | `0x...` | `0x...` | | `0x...` | `smart-contract/artifacts/contracts/AetheronPresale.sol/AetheronPresaleV2.json` | [ ] |
+| RefundPresale (`AetheronPresaleV2`) | `0x...` | `0x...` | | `0x...` | `smart-contract/artifacts/contracts/AetheronPresale.sol/AetheronPresaleV2.json` | [ ] |
+| AetheronStaking | `0x...` | `0x...` | | `0x...` | `smart-contract/artifacts/contracts/AetheronStaking.sol/AetheronStaking.json` | [ ] |
+| Treasury | `0x...` | n/a | | n/a | n/a | n/a |
+| Multisig (if any) | not in current rehearsal script unless separately deployed | | | | | |
+| Timelock (if any) | not in current rehearsal script unless separately deployed | | | | | |
 
 ## 2. Path Coverage Checklist
 
@@ -26,17 +35,28 @@
 - [ ] Claim path
 - [ ] Treasury withdrawal path
 - [ ] Staking deposit
-- [ ] Staking withdraw / emergency exit
+- [ ] Locked unstake rejection
+- [ ] Staking emergency exit
 - [ ] Owner / role checks
 
 ## 3. Evidence Artifacts (attach or link)
 
-- [ ] Full transaction list (CSV or JSON)
+- [ ] Reviewed commit SHA
+- [ ] Workflow run URL for **Base Sepolia Presale Rehearsal**
+- [ ] Readiness artifact `base-sepolia-presale-readiness-<run-id>`
+- [ ] Rehearsal artifact `base-sepolia-presale-rehearsal-<run-id>`
+- [ ] Full transaction list from the manifest (`hash`, `blockNumber`, `status`, `gasUsed`)
+- [ ] Explorer links: `https://sepolia.basescan.org/tx/<hash>` and `https://sepolia.basescan.org/address/<address>#code`
 - [ ] Bytecode hashes for every deployed contract
+- [ ] ABI artifact paths listed above
 - [ ] BaseScan verification URLs
-- [ ] Manifest digest (SHA-256 of final deployment record)
+- [ ] Manifest path `smart-contract/deployments/base-sepolia-presale-rehearsal.json` and SHA-256 digest
+- [ ] CI links: Contract Security Validation, and Presale Security Gate / Presale PR Gate / Presale Operations Preflight when those runs exist
+- [ ] Forge `forge build` result and Slither `slither-report` artifact for the same commit
+- [ ] Redacted readiness, deployment, and source-verification logs
 - [ ] Owner / treasury / multisig / timelock separation notes
-- [ ] Screenshots or RPC state dumps (optional but recommended)
+- [ ] Screenshots or RPC state dumps (optional; must be redacted)
+- [ ] Confirmation that no secrets, keys, or authenticated RPC URLs are included
 
 ## 4. Separation Review
 

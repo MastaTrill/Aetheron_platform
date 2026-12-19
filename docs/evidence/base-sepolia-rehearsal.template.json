@@ -4,26 +4,43 @@
   "rehearsalDate": "YYYY-MM-DD",
   "operator": "",
   "status": "template",
+  "reviewedCommitSha": "",
+  "workflowRunUrl": "",
+  "readinessArtifact": "",
+  "rehearsalArtifact": "",
+  "purchaseAuthorized": false,
+  "liquidityAuthorized": false,
   "contracts": {
-    "aethToken": {
+    "MockAETH": {
       "address": "",
       "deployTx": "",
       "blockNumber": null,
       "bytecodeHash": "",
+      "abiArtifact": "smart-contract/artifacts/contracts/MockAETH.sol/MockAETH.json",
       "verifiedUrl": ""
     },
-    "presale": {
+    "SuccessPresale": {
       "address": "",
       "deployTx": "",
       "blockNumber": null,
       "bytecodeHash": "",
+      "abiArtifact": "smart-contract/artifacts/contracts/AetheronPresale.sol/AetheronPresaleV2.json",
       "verifiedUrl": ""
     },
-    "staking": {
+    "RefundPresale": {
       "address": "",
       "deployTx": "",
       "blockNumber": null,
       "bytecodeHash": "",
+      "abiArtifact": "smart-contract/artifacts/contracts/AetheronPresale.sol/AetheronPresaleV2.json",
+      "verifiedUrl": ""
+    },
+    "AetheronStaking": {
+      "address": "",
+      "deployTx": "",
+      "blockNumber": null,
+      "bytecodeHash": "",
+      "abiArtifact": "smart-contract/artifacts/contracts/AetheronStaking.sol/AetheronStaking.json",
       "verifiedUrl": ""
     },
     "treasury": {
@@ -32,11 +49,11 @@
     },
     "multisig": {
       "address": "",
-      "notes": ""
+      "notes": "Not deployed by the current rehearsal script unless a later reviewed plan adds it."
     },
     "timelock": {
       "address": "",
-      "notes": ""
+      "notes": "Not deployed by the current rehearsal script unless a later reviewed plan adds it."
     }
   },
   "pathsExercised": {
@@ -46,9 +63,22 @@
     "claim": false,
     "treasuryWithdrawal": false,
     "stakingDeposit": false,
-    "stakingEmergencyExit": false
+    "lockedUnstakeRejected": false,
+    "stakingEmergencyExit": false,
+    "nonOwnerCancelRejected": false,
+    "nonOwnerPoolUpdateRejected": false
   },
+  "ci": {
+    "contractSecurityValidationUrl": "",
+    "presaleSecurityGateUrl": "",
+    "presalePrGateUrl": "",
+    "presaleOperationsPreflightUrl": "",
+    "forgeBuild": "",
+    "slitherReportArtifact": "slither-report"
+  },
+  "manifestPath": "smart-contract/deployments/base-sepolia-presale-rehearsal.json",
   "manifestDigest": "",
-  "notes": "",
-  "linkedIssues": [217, 219]
+  "redactionConfirmed": false,
+  "notes": "TEMPLATE ONLY. Fill after a verified-rehearsal run. Do not include secrets or keys.",
+  "linkedIssues": [206, 217, 219]
 }
