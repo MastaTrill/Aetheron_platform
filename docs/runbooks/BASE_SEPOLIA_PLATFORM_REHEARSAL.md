@@ -1,8 +1,9 @@
 # Base Sepolia Platform Rehearsal Runbook
 
 **Issue:** #217  
+**Plan / evidence requirements:** #206 and `docs/BASE_SEPOLIA_REHEARSAL_PLAN_AND_EVIDENCE.md`  
 **Goal:** Protected presale + staking rehearsal on Base Sepolia with immutable evidence  
-**Does NOT authorize mainnet.** Closing this gate only unlocks the path to #219.
+**Does NOT authorize mainnet.** Keep `purchaseAuthorized` and `liquidityAuthorized` false.
 
 ---
 
