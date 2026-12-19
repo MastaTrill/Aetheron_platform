@@ -29,7 +29,7 @@ class NFTIntegration {
     this.renderGallery();
     this.renderAnalytics();
     this.hideLoading();
-    this.showToast('NFT Marketplace loaded successfully!', 'success');
+    this.showToast('NFT marketplace preview loaded. Live trading is not available or verified.', 'info');
   }
 
   async loadDependencies() {
@@ -396,7 +396,7 @@ class NFTIntegration {
                 </div>
                 <div class="nft-action">
                     <button onclick="event.stopPropagation(); nftIntegration.buyNFT(${nft.id})">
-                        <i class="fas fa-shopping-cart"></i> Buy Now
+                        <i class="fas fa-shopping-cart"></i> Preview only
                     </button>
                 </div>
             </div>
@@ -765,7 +765,7 @@ class NFTIntegration {
             </div>
         `;
 
-    modalActionBtn.textContent = 'Buy Now';
+    modalActionBtn.textContent = 'Preview only';
     modalActionBtn.onclick = () => this.buyNFT(nft.id);
 
     modal.classList.add('active');
@@ -994,13 +994,10 @@ class NFTIntegration {
   }
 
   updateStats() {
-    const totalVolume = this.nfts.reduce((sum, nft) => sum + nft.price, 0);
-    const totalNFTs = this.nfts.length;
-    const activeUsers = Math.floor(Math.random() * 10000) + 5000; // Mock data
-
-    document.getElementById('totalVolume').textContent = totalVolume.toFixed(1) + 'K';
-    document.getElementById('totalNFTs').textContent = totalNFTs.toLocaleString();
-    document.getElementById('activeUsers').textContent = activeUsers.toLocaleString();
+    // Keep hero figures labeled as samples. Live NFT volume and user counts are not verified.
+    document.getElementById('totalVolume').textContent = 'Sample';
+    document.getElementById('totalNFTs').textContent = 'Sample';
+    document.getElementById('activeUsers').textContent = 'Sample';
   }
 
   updateGalleryStats() {

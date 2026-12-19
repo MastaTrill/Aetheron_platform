@@ -298,10 +298,10 @@ class YieldAggregator {
     const activeProtocols = Object.keys(this.protocolData).length;
     const userValue = this.userPositions.reduce((sum, pos) => sum + pos.value, 0);
 
-    document.getElementById('totalTVL').textContent = `$${(totalTVL / 1000000000).toFixed(1)}B`;
-    document.getElementById('avgAPY').textContent = `${avgAPY.toFixed(2)}%`;
-    document.getElementById('activeProtocols').textContent = activeProtocols;
-    document.getElementById('positionValue').textContent = `$${userValue.toFixed(2)}`;
+    document.getElementById('totalTVL').textContent = `Sample $${(totalTVL / 1000000000).toFixed(1)}B`;
+    document.getElementById('avgAPY').textContent = `Illustrative ${avgAPY.toFixed(2)}%`;
+    document.getElementById('activeProtocols').textContent = `${activeProtocols} sample`;
+    document.getElementById('positionValue').textContent = `Sample $${userValue.toFixed(2)}`;
   }
 
   renderYieldOpportunities() {
@@ -315,7 +315,7 @@ class YieldAggregator {
     let filtered = this.filterOpportunities();
     filtered = this.sortOpportunities(filtered);
 
-    countElement.textContent = `${filtered.length} opportunities`;
+    countElement.textContent = `${filtered.length} illustrative opportunities`;
 
     if (filtered.length === 0) {
       container.innerHTML = '';
@@ -336,8 +336,8 @@ class YieldAggregator {
                         </div>
                     </div>
                     <div class="opportunity-metrics">
-                        <div class="apy-value">${opp.apy.toFixed(2)}% APY</div>
-                        <div class="tvl-value">$${(opp.tvl / 1000000).toFixed(0)}M TVL</div>
+                        <div class="apy-value">Illustrative ${opp.apy.toFixed(2)}% APY</div>
+                        <div class="tvl-value">Sample $${(opp.tvl / 1000000).toFixed(0)}M TVL</div>
                     </div>
                 </div>
                 <div class="opportunity-actions">
@@ -365,7 +365,7 @@ class YieldAggregator {
     const data = {
       labels: protocols.map(p => p.name),
       datasets: [{
-        label: 'TVL ($B)',
+        label: 'Sample TVL ($B)',
         data: protocols.map(p => p.totalTVL / 1000000000),
         backgroundColor: protocols.map((_, i) => this.getProtocolColor(i)),
         borderWidth: 0
@@ -396,7 +396,7 @@ class YieldAggregator {
     legendContainer.innerHTML = protocols.map((protocol, i) => `
             <div class="legend-item">
                 <div class="legend-color" style="background: ${this.getProtocolColor(i)}"></div>
-                <span>${protocol.name} ($${(protocol.totalTVL / 1000000000).toFixed(1)}B)</span>
+                <span>${protocol.name} (sample $${(protocol.totalTVL / 1000000000).toFixed(1)}B)</span>
             </div>
         `).join('');
   }
@@ -499,20 +499,20 @@ class YieldAggregator {
                     <div class="position-icon">${pos.icon}</div>
                     <div class="position-details">
                         <h4>${pos.protocol} - ${pos.asset}</h4>
-                        <span class="amount">${pos.amount.toLocaleString()} tokens</span>
+                        <span class="amount">Sample ${pos.amount.toLocaleString()} tokens</span>
                     </div>
                 </div>
                 <div class="position-metrics">
                     <div class="metric">
-                        <div class="metric-label">APY</div>
+                        <div class="metric-label">Illustrative APY</div>
                         <div class="metric-value positive">${pos.apy.toFixed(2)}%</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">Rewards</div>
+                        <div class="metric-label">Sample rewards</div>
                         <div class="metric-value positive">$${pos.rewards.toFixed(2)}</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">Value</div>
+                        <div class="metric-label">Sample value</div>
                         <div class="metric-value">$${pos.value.toFixed(2)}</div>
                     </div>
                 </div>
@@ -527,18 +527,18 @@ class YieldAggregator {
     const recommendations = [
       {
         icon: '🎯',
-        title: 'High APY Opportunity',
-        description: 'Consider adding liquidity to SushiSwap SUSHI/ETH pool for 67.89% APY. This pool offers competitive yields but monitor impermanent loss risk.'
+        title: 'Illustrative APY Example',
+        description: 'Sample planning note only. Live yield strategies and returns are not available or guaranteed. Do not deposit funds based on this preview.'
       },
       {
         icon: '🛡️',
         title: 'Risk Management',
-        description: 'Your current portfolio is heavily weighted toward high-risk opportunities. Consider diversifying into stablecoin lending protocols like Aave.'
+        description: 'Illustrative risk note for the planned toolkit. This preview does not manage live positions or recommend live deposits.'
       },
       {
         icon: '📊',
         title: 'Yield Optimization',
-        description: 'Compound offers 6.23% APY on ETH lending with lower risk than liquidity pools. Consider reallocating some high-risk positions.'
+        description: 'Illustrative comparison only. Published APY figures on this page are sample values, not live or guaranteed returns.'
       }
     ];
 
