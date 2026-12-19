@@ -96,7 +96,9 @@
     },
     "@jest/reporters": {
       "glob": "^14.0.6"
-    }
+    },
+    "css-what": "^8.1.0",
+    "flat-cache": "4.0.1"
   },
   "engines": {
     "node": ">=20.19.4",
