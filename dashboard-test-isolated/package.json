@@ -10,7 +10,7 @@
     "jsdom": "^29.0.0"
   },
   "overrides": {
-    "minimatch@>=7 <11.0.1": "11.0.8",
+    "minimatch@>=7 <11.0.1": "11.0.10",
     "jest-config": {
       "glob": "^14.0.6"
     },
@@ -21,7 +21,7 @@
       "glob": "^14.0.6"
     },
     "test-exclude": {
-      "glob": "7.2.3"
+      "glob": "^14.0.6"
     },
     "cross-spawn": "^7.1.2"
   }
