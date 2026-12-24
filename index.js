@@ -57,6 +57,18 @@ const _APP_VERSION = '1.4.3';
 let _detectionAttempts = 0;
 const _maxAttempts = 5;
 
+let homepageReadOnlyPollingStarted = false;
+let homepageLivePollingStarted = false;
+let homepagePriceStreamStarted = false;
+let statsUpdateInFlight = false;
+let priceUpdateInFlight = false;
+let holderCountUpdateInFlight = false;
+let priceWithChangeUpdateInFlight = false;
+
+function isHomepageDocumentHidden() {
+    return document.visibilityState === 'hidden';
+}
+
 // The homepage's status, navigation and wallet chooser do not need the ethers
 // bundle at first paint. Load it when chain stats enter view or on wallet action.
 // Reuse one promise to avoid concurrent duplicate loads and preserve ordering.
@@ -150,6 +162,10 @@ window.addEventListener('load', async () => {
     // Preserve immediate navigation, wallet discovery and touch controls.
     // Read-only RPC data is secondary to the published launch-status notice.
     const startReadOnlyData = async () => {
+        if (homepageReadOnlyPollingStarted) {
+            return;
+        }
+        homepageReadOnlyPollingStarted = true;
         try {
             await ensureEthersReady();
             const readOnlyContracts = initReadOnlyProvider();
@@ -158,9 +174,17 @@ window.addEventListener('load', async () => {
                 if (!stakingContract) stakingContract = readOnlyContracts.stakingContract;
                 await updateStats();
                 initializeWebSocket();
-                setInterval(updateStats, 30000);
+                setInterval(() => {
+                    if (isHomepageDocumentHidden()) {
+                        return;
+                    }
+                    void updateStats();
+                }, 30000);
+            } else {
+                homepageReadOnlyPollingStarted = false;
             }
         } catch (error) {
+            homepageReadOnlyPollingStarted = false;
             console.warn('Read-only chain data unavailable; published status remains visible:', error.message);
         }
     };
@@ -602,6 +626,10 @@ function showAlert(message, type, alertId) {
 
 // Update stats function
 async function updateStats() {
+    if (statsUpdateInFlight) {
+        return;
+    }
+    statsUpdateInFlight = true;
     try {
         // Update price from DexScreener
         await updatePrice();
@@ -619,11 +647,18 @@ async function updateStats() {
         console.log('Stats updated successfully');
     } catch (error) {
         console.error('Error updating stats:', error);
+    } finally {
+        statsUpdateInFlight = false;
     }
 }
 
 // Update price from DexScreener
 async function updatePrice() {
+    if (priceUpdateInFlight) {
+        return;
+    }
+    priceUpdateInFlight = true;
+    try {
     if (window.AETHERON_PRESALE_CONFIG?.liquidityAuthorized !== true) {
         const priceEl = document.getElementById('priceValue');
         const changeEl = document.getElementById('priceChange');
@@ -742,6 +777,9 @@ async function updatePrice() {
         if (priceEl && priceEl.textContent === 'Loading...') {
             priceEl.textContent = 'N/A';
         }
+    }
+    } finally {
+        priceUpdateInFlight = false;
     }
 }
 
@@ -1219,9 +1257,17 @@ function copyContractAddress() {
 
 // Holder counts must come from a verified indexer or migration snapshot, never a DEX-volume estimate.
 async function updateHolderCount() {
-    const holdersCountEl = document.getElementById('liveHoldersCount');
-    if (!holdersCountEl) return;
-    holdersCountEl.textContent = 'Verified snapshot';
+    if (holderCountUpdateInFlight) {
+        return;
+    }
+    holderCountUpdateInFlight = true;
+    try {
+        const holdersCountEl = document.getElementById('liveHoldersCount');
+        if (!holdersCountEl) return;
+        holdersCountEl.textContent = 'Verified snapshot';
+    } finally {
+        holderCountUpdateInFlight = false;
+    }
 }
 
 // Toggle FAQ accordion
@@ -1238,54 +1284,62 @@ function toggleFAQ(index) {
 let _lastPrice = null;
 
 async function updatePriceWithChange() {
-    const priceValueEl = document.getElementById('priceValue');
-    const arrow = document.getElementById('priceArrow');
-    const changePercent = document.getElementById('priceChangePercent');
-    const changeDiv = document.getElementById('priceChange');
-
-    if (!priceValueEl || !arrow || !changePercent || !changeDiv) {
+    if (priceWithChangeUpdateInFlight) {
         return;
     }
-    if (window.AETHERON_PRESALE_CONFIG?.liquidityAuthorized !== true) {
-        priceValueEl.textContent = 'N/A';
-        changeDiv.className = 'change';
-        changePercent.textContent = 'No canonical DEX market';
-        return;
-    }
-
+    priceWithChangeUpdateInFlight = true;
     try {
-        const response = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${AETH_ADDRESS}`);
-        const data = await response.json();
-        
-        if (data.pairs && data.pairs.length > 0) {
-            const pair = data.pairs[0];
-            const currentPrice = parseFloat(pair.priceUsd);
-            const priceChange = parseFloat(pair.priceChange?.h24 || 0);
+        const priceValueEl = document.getElementById('priceValue');
+        const arrow = document.getElementById('priceArrow');
+        const changePercent = document.getElementById('priceChangePercent');
+        const changeDiv = document.getElementById('priceChange');
+
+        if (!priceValueEl || !arrow || !changePercent || !changeDiv) {
+            return;
+        }
+        if (window.AETHERON_PRESALE_CONFIG?.liquidityAuthorized !== true) {
+            priceValueEl.textContent = 'N/A';
+            changeDiv.className = 'change';
+            changePercent.textContent = 'No canonical DEX market';
+            return;
+        }
+
+        try {
+            const response = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${AETH_ADDRESS}`);
+            const data = await response.json();
             
-            // Update price value
-            priceValueEl.textContent = `$${currentPrice.toFixed(8)}`;
-            
-            if (priceChange >= 0) {
-                arrow.className = 'fas fa-arrow-up';
-                changeDiv.className = 'change positive';
-                changePercent.textContent = `+${priceChange.toFixed(2)}%`;
+            if (data.pairs && data.pairs.length > 0) {
+                const pair = data.pairs[0];
+                const currentPrice = parseFloat(pair.priceUsd);
+                const priceChange = parseFloat(pair.priceChange?.h24 || 0);
+                
+                // Update price value
+                priceValueEl.textContent = `$${currentPrice.toFixed(8)}`;
+                
+                if (priceChange >= 0) {
+                    arrow.className = 'fas fa-arrow-up';
+                    changeDiv.className = 'change positive';
+                    changePercent.textContent = `+${priceChange.toFixed(2)}%`;
+                } else {
+                    arrow.className = 'fas fa-arrow-down';
+                    changeDiv.className = 'change negative';
+                    changePercent.textContent = `${priceChange.toFixed(2)}%`;
+                }
+                
+                _lastPrice = currentPrice;
             } else {
-                arrow.className = 'fas fa-arrow-down';
-                changeDiv.className = 'change negative';
-                changePercent.textContent = `${priceChange.toFixed(2)}%`;
+                priceValueEl.textContent = 'N/A';
+                changeDiv.className = 'change positive';
+                changePercent.textContent = 'No canonical DEX market';
             }
-            
-            _lastPrice = currentPrice;
-        } else {
+        } catch (error) {
+            console.log('Could not update price with change:', error);
             priceValueEl.textContent = 'N/A';
             changeDiv.className = 'change positive';
             changePercent.textContent = 'No canonical DEX market';
         }
-    } catch (error) {
-        console.log('Could not update price with change:', error);
-        priceValueEl.textContent = 'N/A';
-        changeDiv.className = 'change positive';
-        changePercent.textContent = 'No canonical DEX market';
+    } finally {
+        priceWithChangeUpdateInFlight = false;
     }
 }
 
@@ -1554,12 +1608,25 @@ if (typeof window !== 'undefined') {
         }
 
         // Start holder count updates
-        updateHolderCount();
-        setInterval(updateHolderCount, 60000); // Update every minute
+        if (!homepageLivePollingStarted) {
+            homepageLivePollingStarted = true;
+            updateHolderCount();
+            setInterval(() => {
+                if (isHomepageDocumentHidden()) {
+                    return;
+                }
+                void updateHolderCount();
+            }, 60000); // Update every minute
 
-        // Enhanced price updates
-        updatePriceWithChange();
-        setInterval(updatePriceWithChange, 30000); // Update every 30 seconds
+            // Enhanced price updates
+            updatePriceWithChange();
+            setInterval(() => {
+                if (isHomepageDocumentHidden()) {
+                    return;
+                }
+                void updatePriceWithChange();
+            }, 30000); // Update every 30 seconds
+        }
         
         // Hook up QR code and share buttons
         const qrBtn = document.getElementById('qrCodeBtn');
@@ -1597,8 +1664,15 @@ function initializeWebSocket() {
 }
 
 function initializePriceStream() {
+    if (homepagePriceStreamStarted) {
+        return;
+    }
+    homepagePriceStreamStarted = true;
     // DexScreener doesn't provide WebSocket, so we'll use more frequent polling for price
     const priceUpdateInterval = setInterval(async () => {
+        if (isHomepageDocumentHidden()) {
+            return;
+        }
         await updatePriceWithChange();
     }, 10000); // Update price every 10 seconds for near real-time experience
     
